@@ -11,7 +11,7 @@ Real-time results across your drives, powerful filters, smart ranking, customiza
 
 [Download](https://github.com/CyberSecPwnerrr/SearchAnything/releases) · [Build from source](#build-from-source) · [Plugin guide](docs/PLUGINS.md) · [Website source](website)
 
-![License: MIT](https://img.shields.io/badge/license-MIT-2979ff) ![Rust](https://img.shields.io/badge/written%20in-Rust-2979ff) ![Version](https://img.shields.io/badge/version-1.1.0-2979ff)
+![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-2979ff) ![Rust](https://img.shields.io/badge/written%20in-Rust-2979ff) ![Version](https://img.shields.io/badge/version-1.1.0-2979ff)
 
 </div>
 
