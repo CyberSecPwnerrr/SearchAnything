@@ -1,71 +1,166 @@
 <div align="center">
 
-# 🔍 SearchAnything
+<img src="docs/assets/logo.svg" width="84" alt="SearchAnything logo" />
 
-**A blazing-fast, modern file searcher written in Rust.**
-Type and results appear instantly across every drive - with filters, themes, animations and plugins.
+# SearchAnything
 
-*Made by **cybersecpwner***
+**Find anything. Instantly.**
+
+A blazing-fast, modern file searcher written in Rust.<br />
+Real-time results across your drives, powerful filters, smart ranking, customizable themes and a flexible plugin system.
+
+[Download](https://github.com/CyberSecPwnerrr/SearchAnything/releases) · [Build from source](#build-from-source) · [Plugin guide](docs/PLUGINS.md) · [Website source](website)
+
+![License: MIT](https://img.shields.io/badge/license-MIT-2979ff) ![Rust](https://img.shields.io/badge/written%20in-Rust-2979ff) ![Version](https://img.shields.io/badge/version-1.1.0-2979ff)
 
 </div>
 
----
+<p align="center">
+  <img src="docs/assets/preview.svg" alt="Illustration of the SearchAnything interface searching for the word report" width="900" />
+</p>
+<p align="center"><sub>Illustration drawn from the application's own layout and Obsidian theme colours.</sub></p>
 
-## ✨ Features
+## Contents
+
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Installation](#installation)
+- [Build from source](#build-from-source)
+- [Keyboard shortcuts](#keyboard-shortcuts)
+- [Query syntax](#query-syntax)
+- [Filters](#filters)
+- [Themes](#themes)
+- [Plugins](#plugins)
+- [Configuration and data](#configuration-and-data)
+- [Project structure](#project-structure)
+- [Supported platforms](#supported-platforms)
+- [Current limitations](#current-limitations)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [Support the project](#support-the-project)
+- [License](#license)
+
+## Features
 
 | | |
 |---|---|
-| ⚡ **Instant search** | Parallel in-memory index, SIMD substring search on all cores, and **incremental narrowing** while you type. The time of every search is shown live in the search bar. |
-| 💾 **Instant startup** | The index is cached on disk and loaded in milliseconds; a background rescan swaps in fresh data without interrupting you. |
-| 🗂 **Real icons** | Drawn folder icons and per-type file icons (documents, images, audio, video, archives, code, apps). |
-| 🎚 **Filter dropdown** | Animated drop-down with checkboxes: file types, date modified (presets or custom range), size, sort order, case / path / regex. Active filters show as removable chips. |
-| 🎨 **Themes** | 7 built-in themes plus plugin themes. Changing a theme **splashes** the new colour out from where you clicked. |
-| 🧩 **Plugins** | Add right-click actions, keyword search providers (`g rust egui`), filter presets and themes with a simple `plugin.toml` - no coding needed. |
-| 🪟 **Polished window** | Custom borderless window, typed-logo startup splash, CRT-style close animation, shrink-to-tray animation. |
-| 🧠 **Smart ranking** | Exact name → name without extension → prefix → word start → substring. |
+| **Instant search** | A parallel in-memory index, SIMD substring search across all CPU cores, and incremental narrowing while you type. The time of every search is shown live in the search bar. |
+| **Instant startup** | The index is cached on disk and loaded quickly on launch. A background rescan swaps in fresh data without interrupting you. |
+| **Smart ranking** | Exact name, then name without extension, then prefix, then word start, then substring. |
+| **Filters** | An animated dropdown with file types, date modified (presets or a custom range), size, sort order, and case, path and regex options. Active filters appear as removable chips. |
+| **Themes** | Seven built-in themes plus plugin themes. Changing theme splashes the new colours out from where you clicked. |
+| **Plugins** | Add right-click actions, keyword search providers, filter presets and themes with a `plugin.toml`. No compiling and no Rust required. |
+| **Desktop polish** | Custom borderless window, typed-logo startup splash, CRT-style close animation, shrink-to-tray animation, drawn file and folder icons, full keyboard control. |
 
-## 🚀 Build & run
+## How it works
 
-Install Rust from <https://rustup.rs>, then:
+SearchAnything separates building the index from searching it.
+
+1. **Scan.** Directories are read with the operating system's normal filesystem API. No administrator rights are needed. On Windows every existing drive letter is scanned, on Linux and macOS the root `/`, skipping virtual filesystems such as `/proc` and `/sys`.
+2. **Index.** Name, size, modified time and file type are stored in a compact in-memory index: names live in two flat byte arenas (original and lowercase) so a search is a tight scan with no allocation per entry.
+3. **Cache.** The index is written to `index.bin` in the config folder after a scan.
+4. **Search.** Each query runs against the in-memory index in parallel on all cores, using SIMD-accelerated substring matching.
+5. **Narrow.** When a new query extends the previous one, only the previous hits are re-checked instead of the whole index.
+6. **Rank and filter.** Results are ordered by match quality and filtered by the criteria you chose.
+7. **Act.** Open a result, reveal it in the file manager, copy its path or name, or run a plugin action.
+
+There are three ways an index gets built, and they behave differently:
+
+| Situation | What happens |
+|---|---|
+| **First launch, no cache** | Drives are scanned and results stream in while the scan runs. The index is cached when it finishes. |
+| **Later launches** | The cached index loads from disk and is searchable immediately. A background rescan starts. |
+| **Background rescan or `F5`** | The current index stays searchable while a fresh scan runs, then the new data is swapped in and the cache is updated. |
+
+The duration of a first full scan depends on your drives and how many files they hold. The Settings page shows how long your last full scan took.
+
+## Installation
+
+### Windows
+
+Prebuilt Windows builds, when published, are listed on the [Releases page](https://github.com/CyberSecPwnerrr/SearchAnything/releases). Keep `SearchAnything.exe` and its `plugins` folder next to each other. There is no installer.
+
+Every push is also built by GitHub Actions as a `SearchAnything-windows-x64` artifact, available from the repository's [Actions tab](https://github.com/CyberSecPwnerrr/SearchAnything/actions) when you are signed in to GitHub.
+
+If no release is available yet, build from source below.
+
+## Build from source
+
+Install Rust from <https://rustup.rs>. On Windows, rustup may ask you to install the Visual Studio C++ Build Tools.
 
 ```bash
-git clone https://github.com/<you>/SearchAnything
+git clone https://github.com/CyberSecPwnerrr/SearchAnything
 cd SearchAnything
 cargo run --release
 ```
 
-**Windows shortcut:** double-click `build.bat` - it builds everything and puts `SearchAnything.exe` + `plugins/` into `dist/`.
+**Windows shortcut.** Double-click `build.bat`. It builds a release binary and places `SearchAnything.exe` and `plugins/` in `dist/`.
 
-Linux needs: `sudo apt install libxkbcommon-dev libwayland-dev libx11-dev libgl1-mesa-dev`.
-GitHub Actions (`.github/workflows/build.yml`) builds a Windows artifact on every push.
+**Linux** needs these packages on Debian and Ubuntu:
 
-## ⌨️ Keys
+```bash
+sudo apt install libxkbcommon-dev libwayland-dev libx11-dev libgl1-mesa-dev
+```
+
+## Keyboard shortcuts
 
 | Key | Action |
 |---|---|
-| `↑ ↓ PgUp PgDn` | Move selection |
-| `Enter` / double-click | Open |
+| `↑` `↓` `PgUp` `PgDn` | Move selection |
+| `Enter` or double-click | Open |
 | `Ctrl+Enter` | Reveal in file manager |
 | `Ctrl+Shift+C` | Copy full path |
 | `Ctrl+F` | Filter dropdown |
 | `Ctrl+T` | Next theme |
 | `F5` | Rescan drives |
-| `Esc` | Close menu → clear query → minimize to tray |
+| `Esc` | Close menu, then clear query, then minimize to tray |
 
-## 🔎 Query syntax
+Right-click a result for Open, Open containing folder, Copy full path, Copy name, and any plugin actions.
+
+## Query syntax
 
 | Syntax | Meaning |
 |---|---|
-| `foo bar` | names containing both words |
-| `"exact phrase"` | phrase with spaces |
-| `ext:png;jpg` | only these extensions |
-| `file:` / `folder:` | only files / only folders |
-| `projects\src` | path match |
-| `.*` button | regular expression |
+| `foo bar` | Names containing both words |
+| `"exact phrase"` | A phrase containing spaces |
+| `ext:png;jpg` | Only these extensions (`;` or `,` separated) |
+| `file:` / `folder:` | Only files / only folders |
+| `projects\src` | Match against the full path (any term containing `\` or `/`) |
+| `g rust egui` | A plugin keyword (here `g`) followed by a query, which opens a web search |
 
-## 🧩 Plugins
+The `.*` option switches the whole query to a regular expression.
 
-Drop a folder with a `plugin.toml` into `plugins/`:
+## Filters
+
+Open the dropdown with `Ctrl+F` or the filter button.
+
+| Group | Options |
+|---|---|
+| File type | Folders, Documents, Images, Video, Audio, Archives, Code, Apps, Other |
+| Options | Match case, Match folder path, Regular expression |
+| Date modified | Any time, Today, Past 7 days, Past 30 days, Past year, or a custom `YYYY-MM-DD` range |
+| Sort by | Best match, Name, Largest first, Newest first |
+| Size | Any, Under 1 MB, 1 to 100 MB, 100 MB to 1 GB, Over 1 GB |
+| Plugin presets | Saved queries added by plugins |
+
+## Themes
+
+<p align="center">
+  <img src="docs/assets/themes.svg" alt="The seven built-in themes: Obsidian, Midnight, Cyber Green, Dracula, Ocean, Sunset and Daylight" width="900" />
+</p>
+
+Open **Settings** and pick a theme, or press `Ctrl+T` to cycle. Plugins can add more themes with a `[[theme]]` section. Only `name`, `bg` and `accent` are required, and the remaining colours are derived. The splash animation can be turned off under **Animations** in Settings.
+
+## Plugins
+
+A plugin is a folder containing a `plugin.toml`. Drop it into a `plugins` folder and press **Reload plugins** on the Plugins page. A plugin can mix any of four sections:
+
+| Section | Adds |
+|---|---|
+| `[[action]]` | A right-click command that runs a program or opens a URL |
+| `[[provider]]` | A search keyword that opens a web search |
+| `[[filter]]` | A saved query shown in the filter dropdown |
+| `[[theme]]` | A colour theme |
 
 ```toml
 name = "Web Search"
@@ -79,37 +174,113 @@ url     = "https://www.youtube.com/results?search_query={query}"
 name    = "Open in VS Code"
 program = "code"
 args    = ["{path}"]
+
+[[filter]]
+name  = "Screenshots"
+query = "screenshot ext:png;jpg"
+
+[[theme]]
+name   = "Hacker Terminal"
+bg     = "#000000"
+accent = "#39ff14"
+text   = "#b6ffb0"
 ```
 
-Four examples ship in [`plugins/`](plugins). Full guide: **[docs/PLUGINS.md](docs/PLUGINS.md)**.
+Four examples ship in [`plugins/`](plugins): Web Search, Dev Tools, Quick Filters and Neon Themes. The full guide, including placeholders such as `{path}`, `{dir}`, `{name}`, `{stem}` and `{ext}`, is in [docs/PLUGINS.md](docs/PLUGINS.md).
 
-## 🗺 Project layout
+Plugins can start programs on your PC, so only install plugins you trust.
+
+## Configuration and data
+
+| What | Where |
+|---|---|
+| Settings and index cache | `%APPDATA%\SearchAnything` on Windows, otherwise `$XDG_CONFIG_HOME/SearchAnything` or `~/.config/SearchAnything` |
+| Files | `settings.toml` and `index.bin` |
+| Plugins | Next to the executable, in the current working directory, or in the config folder under `plugins` |
+
+Settings is also where you can rescan, clear the index cache, turn animations off and choose whether the close button minimizes to the tray.
+
+## Project structure
 
 ```
 src/
-  main.rs        entry point / window options
-  app.rs         app state, search worker, filters, phases (splash/close/tray)
+  main.rs        entry point and window options
+  app.rs         app state, search worker, filters, splash/close/tray phases
   index.rs       parallel indexer, metadata, on-disk cache
   search.rs      parallel search, ranking, filters, incremental narrowing
-  plugins.rs     plugin loader (plugin.toml) and runners
-  theme.rs       built-in + plugin themes
-  settings.rs    persistent settings (%APPDATA%\SearchAnything)
-  icons.rs       vector file/folder/UI icons
+  plugins.rs     plugin loader and runners
+  theme.rs       built-in and plugin themes
+  settings.rs    persistent settings
+  icons.rs       vector file, folder and UI icons
   widgets.rs     custom widgets and helpers
   ui_chrome.rs   sidebar, top bar, splash, theme splash
   ui_search.rs   search bar, dashboard, results, filter dropdown
-  ui_pages.rs    plugins + settings pages
-  tray.rs        system tray (Windows/macOS)
+  ui_pages.rs    plugins and settings pages
+  tray.rs        system tray (Windows and macOS)
 plugins/         example plugins
-docs/PLUGINS.md  plugin guide
+docs/            plugin guide and README assets
+website/         project website (Vite and React)
+.github/         build and website deployment workflows
 ```
 
-## 📌 Notes
+The desktop app uses [egui](https://github.com/emilk/egui) through `eframe`, with `rayon` for parallelism, `memchr` for SIMD substring search and `regex` for regular expressions.
 
-- Indexing uses the normal OS directory API (no admin rights). For "Everything"-style sub-second cold scans on NTFS, the next step is reading the MFT / USN journal (needs admin).
-- System tray works on Windows and macOS; on Linux the minimize button just minimizes.
-- Planned: live file-system watching, global hotkey, native plugin API, real shell icons.
+## Supported platforms
 
-## 📄 License
+| Platform | Status |
+|---|---|
+| Windows | Built and packaged by CI on every push |
+| Linux | Builds from source with the packages listed above, no tray icon (the minimize button minimizes) |
+| macOS | Builds from source, tray icon supported, not covered by CI |
 
-PolyForm Noncommercial License 1.0.0 - see [LICENSE](LICENSE).
+## Current limitations
+
+- Indexing uses the normal OS directory API, so a first scan of a large drive is not instant. Reading the NTFS MFT or USN journal is not implemented.
+- The index is refreshed by rescanning. The app does not watch the filesystem for live changes.
+- There is no global hotkey.
+- Plugins are declarative `plugin.toml` files. There is no native plugin API yet.
+- File icons are drawn by the app, not the operating system's shell icons.
+
+## Roadmap
+
+These are ideas for future work, not implemented features:
+
+- Live filesystem watching
+- A global hotkey to summon the window
+- A native plugin API for plugins that hook into the search itself
+- Operating system shell icons
+- Faster cold scans on NTFS by reading the MFT and USN journal, which requires administrator rights
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+1. Open an issue describing the bug or idea.
+2. Fork the repository and create a branch.
+3. Run `cargo build --release` and check the change in the app.
+4. Open a pull request that explains what changed and why.
+
+Plugins are the easiest way to contribute: share a folder with a `plugin.toml` and a short description.
+
+### Website
+
+The project site lives in [`website`](website) and is separate from the app:
+
+```bash
+cd website
+npm install
+npm run dev
+npm run build
+```
+
+The built site is in `website/dist`. The workflow in `.github/workflows/pages.yml` deploys it to GitHub Pages when Pages is set to use GitHub Actions in the repository settings.
+
+## Support the project
+
+SearchAnything is an independent open-source project built with Rust. If you find it useful and want to support its continued development, consider buying me a coffee on Ko-fi. Support is entirely optional, and every feature is free for everyone.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Copyright (c) 2026 cybersecpwner.
+
+Repository: <https://github.com/CyberSecPwnerrr/SearchAnything> · Releases: <https://github.com/CyberSecPwnerrr/SearchAnything/releases>
