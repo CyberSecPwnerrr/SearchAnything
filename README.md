@@ -281,6 +281,6 @@ SearchAnything is an independent open-source project built with Rust. If you fin
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Copyright (c) 2026 cybersecpwner.
+# PolyForm Noncommercial License 1.0.0 . See [LICENSE](LICENSE). Copyright (c) 2026 cybersecpwner.
 
 Repository: <https://github.com/CyberSecPwnerrr/SearchAnything> · Releases: <https://github.com/CyberSecPwnerrr/SearchAnything/releases>
