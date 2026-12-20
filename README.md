@@ -1,24 +1,30 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" width="84" alt="SearchAnything logo" />
+<img src="docs/assets/banner.svg" width="900" alt="SearchAnything. Find anything. Instantly." />
 
-# SearchAnything
+<br />
 
-**Find anything. Instantly.**
+<a href="#features"><img src="docs/assets/nav-features.svg" alt="Features" height="42" /></a>
+<a href="#how-it-works"><img src="docs/assets/nav-how.svg" alt="How it works" height="42" /></a>
+<a href="#themes"><img src="docs/assets/nav-preview.svg" alt="Preview" height="42" /></a>
+<a href="#plugins"><img src="docs/assets/nav-plugins.svg" alt="Plugins" height="42" /></a>
+<a href="#installation"><img src="docs/assets/nav-download.svg" alt="Download" height="42" /></a>
+
+<br /><br />
 
 A blazing-fast, modern file searcher written in Rust.<br />
 Real-time results across your drives, powerful filters, smart ranking, customizable themes and a flexible plugin system.
 
 [Download](https://github.com/CyberSecPwnerrr/SearchAnything/releases) · [Build from source](#build-from-source) · [Plugin guide](docs/PLUGINS.md) · [Website source](website)
 
-![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-2979ff) ![Rust](https://img.shields.io/badge/written%20in-Rust-2979ff) ![Version](https://img.shields.io/badge/version-1.1.0-2979ff)
+![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-2979ff) ![Rust](https://img.shields.io/badge/written%20in-Rust-2979ff) ![Version](https://img.shields.io/badge/version-1.1.0-2979ff) ![Platform](https://img.shields.io/badge/platform-Windows-2979ff)
 
 </div>
 
 <p align="center">
-  <img src="docs/assets/preview.svg" alt="Illustration of the SearchAnything interface searching for the word report" width="900" />
+  <img src="docs/assets/demo.svg" alt="Animated illustration of the SearchAnything interface searching for the word report" width="900" />
 </p>
-<p align="center"><sub>Illustration drawn from the application's own layout and Obsidian theme colours.</sub></p>
+<p align="center"><sub>Animated illustration drawn from the application's own layout and Obsidian theme colours.</sub></p>
 
 ## Contents
 
@@ -56,7 +62,7 @@ Real-time results across your drives, powerful filters, smart ranking, customiza
 
 SearchAnything separates building the index from searching it.
 
-1. **Scan.** Directories are read with the operating system's normal filesystem API. No administrator rights are needed. On Windows every existing drive letter is scanned, on Linux and macOS the root `/`, skipping virtual filesystems such as `/proc` and `/sys`.
+1. **Scan.** Directories are read with the operating system's normal filesystem API. No administrator rights are needed. On Windows every existing drive letter is scanned.
 2. **Index.** Name, size, modified time and file type are stored in a compact in-memory index: names live in two flat byte arenas (original and lowercase) so a search is a tight scan with no allocation per entry.
 3. **Cache.** The index is written to `index.bin` in the config folder after a scan.
 4. **Search.** Each query runs against the in-memory index in parallel on all cores, using SIMD-accelerated substring matching.
@@ -76,6 +82,8 @@ The duration of a first full scan depends on your drives and how many files they
 
 ## Installation
 
+SearchAnything currently supports Windows only. There is no Linux or macOS support yet.
+
 ### Windows
 
 Prebuilt Windows builds, when published, are listed on the [Releases page](https://github.com/CyberSecPwnerrr/SearchAnything/releases). Keep `SearchAnything.exe` and its `plugins` folder next to each other. There is no installer.
@@ -86,7 +94,7 @@ If no release is available yet, build from source below.
 
 ## Build from source
 
-Install Rust from <https://rustup.rs>. On Windows, rustup may ask you to install the Visual Studio C++ Build Tools.
+Install Rust from <https://rustup.rs>. rustup may ask you to install the Visual Studio C++ Build Tools. Building is supported on Windows only for now.
 
 ```bash
 git clone https://github.com/CyberSecPwnerrr/SearchAnything
@@ -95,12 +103,6 @@ cargo run --release
 ```
 
 **Windows shortcut.** Double-click `build.bat`. It builds a release binary and places `SearchAnything.exe` and `plugins/` in `dist/`.
-
-**Linux** needs these packages on Debian and Ubuntu:
-
-```bash
-sudo apt install libxkbcommon-dev libwayland-dev libx11-dev libgl1-mesa-dev
-```
 
 ## Keyboard shortcuts
 
@@ -146,7 +148,7 @@ Open the dropdown with `Ctrl+F` or the filter button.
 ## Themes
 
 <p align="center">
-  <img src="docs/assets/themes.svg" alt="The seven built-in themes: Obsidian, Midnight, Cyber Green, Dracula, Ocean, Sunset and Daylight" width="900" />
+  <img src="docs/assets/themes.svg" alt="Animated cycle through the seven built-in themes and the three Neon Themes plugin themes" width="900" />
 </p>
 
 Open **Settings** and pick a theme, or press `Ctrl+T` to cycle. Plugins can add more themes with a `[[theme]]` section. Only `name`, `bg` and `accent` are required, and the remaining colours are derived. The splash animation can be turned off under **Animations** in Settings.
@@ -194,7 +196,7 @@ Plugins can start programs on your PC, so only install plugins you trust.
 
 | What | Where |
 |---|---|
-| Settings and index cache | `%APPDATA%\SearchAnything` on Windows, otherwise `$XDG_CONFIG_HOME/SearchAnything` or `~/.config/SearchAnything` |
+| Settings and index cache | `%APPDATA%\SearchAnything` |
 | Files | `settings.toml` and `index.bin` |
 | Plugins | Next to the executable, in the current working directory, or in the config folder under `plugins` |
 
@@ -216,7 +218,7 @@ src/
   ui_chrome.rs   sidebar, top bar, splash, theme splash
   ui_search.rs   search bar, dashboard, results, filter dropdown
   ui_pages.rs    plugins and settings pages
-  tray.rs        system tray (Windows and macOS)
+  tray.rs        system tray (Windows)
 plugins/         example plugins
 docs/            plugin guide and README assets
 website/         project website (Vite and React)
@@ -229,12 +231,13 @@ The desktop app uses [egui](https://github.com/emilk/egui) through `eframe`, wit
 
 | Platform | Status |
 |---|---|
-| Windows | Built and packaged by CI on every push |
-| Linux | Builds from source with the packages listed above, no tray icon (the minimize button minimizes) |
-| macOS | Builds from source, tray icon supported, not covered by CI |
+| Windows | Supported. Built and packaged by CI on every push |
+| Linux | Not supported yet |
+| macOS | Not supported yet |
 
 ## Current limitations
 
+- There is no Linux or macOS support yet. SearchAnything is Windows only for now.
 - Indexing uses the normal OS directory API, so a first scan of a large drive is not instant. Reading the NTFS MFT or USN journal is not implemented.
 - The index is refreshed by rescanning. The app does not watch the filesystem for live changes.
 - There is no global hotkey.
@@ -245,6 +248,7 @@ The desktop app uses [egui](https://github.com/emilk/egui) through `eframe`, wit
 
 These are ideas for future work, not implemented features:
 
+- Linux and macOS support
 - Live filesystem watching
 - A global hotkey to summon the window
 - A native plugin API for plugins that hook into the search itself
