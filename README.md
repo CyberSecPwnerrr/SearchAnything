@@ -58,7 +58,7 @@ Real-time results across your drives, powerful filters, smart ranking, customiza
 Built for the moment you start typing. Everything below is implemented in the repository today. Click a feature to expand it.
 
 <details open>
-<summary><b>⚡ Instant search</b></summary>
+<summary><b>Instant search</b></summary>
 <br />
 
 SearchAnything keeps a parallel in-memory index. Each query is a SIMD substring scan across every available CPU core, and results narrow incrementally while you type. The time of every search is shown live in the search bar.
@@ -81,7 +81,7 @@ Candidates left in the demo index as each letter is typed (the real app re-check
 </details>
 
 <details>
-<summary><b>🚀 Instant startup</b></summary>
+<summary><b>Instant startup</b></summary>
 <br />
 
 The index is cached on disk and loaded quickly on the next launch, so you can search right away. A background rescan then builds fresh data and swaps it in without interrupting what you are doing.
@@ -101,7 +101,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🎯 Smart ranking</b></summary>
+<summary><b>Smart ranking</b></summary>
 <br />
 
 Results are ordered by how well the name matches, so the file you meant comes first: exact name, then name without extension, then prefix, then word start, then any substring. Shorter names win ties.
@@ -110,18 +110,18 @@ Computed from the demo index for the query `report`:
 
 | # | Result | Match class |
 |---|---|---|
-| 1 | 📁 **report** | Exact name |
-| 2 | 📄 **report**.rs | Name without extension |
-| 3 | 📄 **report**.pdf | Name without extension |
-| 4 | 📊 **report**\_2025.xlsx | Prefix |
-| 5 | 📝 Q3 **report**.docx | Word start |
-| 6 | 📝 yearly-**report**-draft.txt | Word start |
-| 7 | 📄 annual**report**.pdf | Substring |
+| 1 | **report** | Exact name |
+| 2 | **report**.rs | Name without extension |
+| 3 | **report**.pdf | Name without extension |
+| 4 | **report**\_2025.xlsx | Prefix |
+| 5 | Q3 **report**.docx | Word start |
+| 6 | yearly-**report**-draft.txt | Word start |
+| 7 | annual**report**.pdf | Substring |
 
 </details>
 
 <details>
-<summary><b>🔎 Powerful filters</b></summary>
+<summary><b>Powerful filters</b></summary>
 <br />
 
 An animated filter dropdown (`Ctrl+F`) narrows results without leaving the keyboard, and a compact query syntax covers the rest. See [Query syntax and filters](#query-syntax-and-filters) for the full reference.
@@ -138,7 +138,7 @@ An animated filter dropdown (`Ctrl+F`) narrows results without leaving the keybo
 </details>
 
 <details>
-<summary><b>🎨 Custom themes</b></summary>
+<summary><b>Custom themes</b></summary>
 <br />
 
 Seven built-in themes, plus any theme a plugin adds. Switching theme splashes the new colours out from where you clicked, and the animation can be turned off in Settings. See the live cycle in the [Application preview](#application-preview).
@@ -199,10 +199,6 @@ This is the real interface, recreated from the application's own layout, labels 
 <details open>
 <summary><b>Search</b>: live results with highlighted matches, size and modified columns, and the search time in the bar</summary>
 <br />
-
-<p align="center">
-  <img src="docs/assets/demo.svg" alt="Search view of the SearchAnything preview" width="900" />
-</p>
 
 Use `↑` `↓` to move, or right-click a result for Open, Open containing folder, Copy full path, Copy name and any plugin actions.
 
