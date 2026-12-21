@@ -15,7 +15,7 @@
 A blazing-fast, modern file searcher written in Rust.<br />
 Real-time results across your drives, powerful filters, smart ranking, customizable themes and a flexible plugin system.
 
-[Download](https://github.com/CyberSecPwnerrr/SearchAnything/releases) · [Build from source](#build-from-source) · [Plugin guide](docs/PLUGINS.md) · [Website source](website)
+[Download](https://github.com/CyberSecPwnerrr/SearchAnything/releases) · [Build from source](#build-from-source) · [Plugin guide](docs/PLUGINS.md) · [Website](https://cybersecpwnerrr.github.io/SearchAnything/)
 
 ![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-2979ff) ![Rust](https://img.shields.io/badge/written%20in-Rust-2979ff) ![Version](https://img.shields.io/badge/version-1.1.0-2979ff) ![Platform](https://img.shields.io/badge/platform-Windows-2979ff)
 
