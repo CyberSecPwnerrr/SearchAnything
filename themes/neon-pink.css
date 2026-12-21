@@ -1,0 +1,12 @@
+@theme "Neon Pink" {
+    mode: dark;
+    --background: #0b0610;
+    --panel: #130a1b;
+    --elevated: #1d1029;
+    --hover: #291639;
+    --border: #3a1d52;
+    --accent: #ff2d95;
+    --accent-2: #a855f7;
+    --text: #fdeaff;
+    --muted: #b48ac8;
+}

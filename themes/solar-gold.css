@@ -1,0 +1,16 @@
+@theme "Solar Gold" {
+    mode: dark;
+    --background: #0e0b05;
+    --accent: #ffb000;
+    --accent-2: #ff6a00;
+    --text: #fff3d6;
+}
+
+@theme "Paper Light" {
+    mode: light;
+    --background: rgb(247, 244, 238);
+    --panel: #ffffff;
+    --accent: #c2410c;
+    --accent-2: #0d9488;
+    --text: #292524;
+}

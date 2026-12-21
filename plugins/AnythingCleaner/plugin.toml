@@ -1,0 +1,216 @@
+name = "AnythingCleaner"
+version = "1.0"
+author = "cybersecpwner"
+description = "Detects your Windows version and cleans prefetch, caches, temp files, logs and more. Pick a preset or tick exactly what you want."
+
+[tool]
+name = "AnythingCleaner"
+description = "Scan to see what can be freed, then clean. Only cache and temp folders are touched; your documents are protected."
+
+[[tool.preset]]
+name = "Safe"
+tasks = ["temp", "thumbs", "crash", "dns"]
+
+[[tool.preset]]
+name = "Balanced"
+tasks = ["temp", "thumbs", "iconcache", "crash", "logs", "dns", "shader", "chrome", "edge", "firefox", "brave"]
+
+[[tool.preset]]
+name = "Gaming"
+tasks = ["temp", "thumbs", "shader", "nvidia", "amd", "steam", "discord", "dns"]
+
+[[tool.preset]]
+name = "Privacy"
+tasks = ["recent", "chrome", "edge", "firefox", "brave", "dns", "thumbs", "crash", "activity10", "widgets11"]
+
+[[tool.preset]]
+name = "Deep"
+tasks = ["temp", "prefetch", "thumbs", "iconcache", "crash", "logs", "recycle", "dns", "wu", "do", "dism", "chrome", "edge", "firefox", "brave", "shader", "nvidia", "amd", "steam", "discord", "recent", "activity10", "widgets11"]
+
+[[tool.preset]]
+name = "Everything"
+tasks = ["temp", "prefetch", "thumbs", "iconcache", "crash", "logs", "recycle", "dns", "wu", "do", "dism", "chrome", "edge", "firefox", "brave", "shader", "nvidia", "amd", "steam", "discord", "recent", "activity10", "widgets11", "eventlogs"]
+
+[[tool.task]]
+id = "temp"
+name = "Temporary files"
+description = "User and Windows temp folders"
+group = "System"
+paths = ['%TEMP%', '%WINDIR%\Temp']
+
+[[tool.task]]
+id = "prefetch"
+name = "Prefetch"
+description = "Windows prefetch files (apps rebuild them on next launch)"
+group = "System"
+admin = true
+paths = ['%WINDIR%\Prefetch']
+
+[[tool.task]]
+id = "thumbs"
+name = "Thumbnail cache"
+description = "Explorer picture and video thumbnails"
+group = "System"
+paths = ['%LOCALAPPDATA%\Microsoft\Windows\Explorer\thumbcache_*.db']
+
+[[tool.task]]
+id = "iconcache"
+name = "Icon cache"
+description = "Cached shell icons"
+group = "System"
+paths = ['%LOCALAPPDATA%\IconCache.db', '%LOCALAPPDATA%\Microsoft\Windows\Explorer\iconcache_*.db']
+
+[[tool.task]]
+id = "crash"
+name = "Crash dumps and error reports"
+description = "Crash dumps, minidumps and Windows Error Reporting data"
+group = "System"
+paths = ['%LOCALAPPDATA%\CrashDumps', '%WINDIR%\Minidump', '%WINDIR%\MEMORY.DMP', '%PROGRAMDATA%\Microsoft\Windows\WER\ReportArchive', '%PROGRAMDATA%\Microsoft\Windows\WER\ReportQueue', '%LOCALAPPDATA%\Microsoft\Windows\WER']
+
+[[tool.task]]
+id = "logs"
+name = "Windows log files"
+description = "CBS and DISM servicing logs"
+group = "System"
+admin = true
+paths = ['%WINDIR%\Logs\CBS\*.log', '%WINDIR%\Logs\DISM\*.log']
+
+[[tool.task]]
+id = "recycle"
+name = "Recycle Bin"
+description = "Permanently empties the Recycle Bin on all drives"
+group = "System"
+[[tool.task.command]]
+program = "powershell"
+args = ["-NoProfile", "-Command", "Clear-RecycleBin -Force -ErrorAction SilentlyContinue"]
+
+[[tool.task]]
+id = "dns"
+name = "DNS cache"
+description = "Flushes the DNS resolver cache"
+group = "System"
+[[tool.task.command]]
+program = "ipconfig"
+args = ["/flushdns"]
+
+[[tool.task]]
+id = "wu"
+name = "Windows Update download cache"
+description = "Downloaded update files that are already installed"
+group = "Windows Update"
+admin = true
+paths = ['%WINDIR%\SoftwareDistribution\Download']
+
+[[tool.task]]
+id = "do"
+name = "Delivery Optimization cache"
+description = "Files shared by the Windows update delivery service"
+group = "Windows Update"
+admin = true
+paths = ['%WINDIR%\ServiceProfiles\NetworkService\AppData\Local\Microsoft\Windows\DeliveryOptimization\Cache']
+
+[[tool.task]]
+id = "dism"
+name = "Component store cleanup"
+description = "Runs DISM StartComponentCleanup (can take several minutes)"
+group = "Windows Update"
+admin = true
+[[tool.task.command]]
+program = "Dism.exe"
+args = ["/Online", "/Cleanup-Image", "/StartComponentCleanup"]
+
+[[tool.task]]
+id = "chrome"
+name = "Google Chrome cache"
+description = "Cache, code cache and GPU cache of every profile"
+group = "Browsers"
+paths = ['%LOCALAPPDATA%\Google\Chrome\User Data\*\Cache', '%LOCALAPPDATA%\Google\Chrome\User Data\*\Code Cache', '%LOCALAPPDATA%\Google\Chrome\User Data\*\GPUCache']
+
+[[tool.task]]
+id = "edge"
+name = "Microsoft Edge cache"
+description = "Cache, code cache and GPU cache of every profile"
+group = "Browsers"
+paths = ['%LOCALAPPDATA%\Microsoft\Edge\User Data\*\Cache', '%LOCALAPPDATA%\Microsoft\Edge\User Data\*\Code Cache', '%LOCALAPPDATA%\Microsoft\Edge\User Data\*\GPUCache']
+
+[[tool.task]]
+id = "firefox"
+name = "Firefox cache"
+description = "Disk cache of every Firefox profile"
+group = "Browsers"
+paths = ['%LOCALAPPDATA%\Mozilla\Firefox\Profiles\*\cache2']
+
+[[tool.task]]
+id = "brave"
+name = "Brave cache"
+description = "Cache, code cache and GPU cache of every profile"
+group = "Browsers"
+paths = ['%LOCALAPPDATA%\BraveSoftware\Brave-Browser\User Data\*\Cache', '%LOCALAPPDATA%\BraveSoftware\Brave-Browser\User Data\*\Code Cache', '%LOCALAPPDATA%\BraveSoftware\Brave-Browser\User Data\*\GPUCache']
+
+[[tool.task]]
+id = "shader"
+name = "DirectX shader cache"
+description = "Compiled shaders, rebuilt automatically by games"
+group = "Gaming and graphics"
+paths = ['%LOCALAPPDATA%\D3DSCache']
+
+[[tool.task]]
+id = "nvidia"
+name = "NVIDIA shader cache"
+description = "DirectX, OpenGL and driver caches"
+group = "Gaming and graphics"
+paths = ['%LOCALAPPDATA%\NVIDIA\DXCache', '%LOCALAPPDATA%\NVIDIA\GLCache', '%PROGRAMDATA%\NVIDIA Corporation\NV_Cache']
+
+[[tool.task]]
+id = "amd"
+name = "AMD shader cache"
+description = "DirectX and OpenGL shader caches"
+group = "Gaming and graphics"
+paths = ['%LOCALAPPDATA%\AMD\DxCache', '%LOCALAPPDATA%\AMD\GLCache']
+
+[[tool.task]]
+id = "steam"
+name = "Steam web cache"
+description = "Steam client HTML cache"
+group = "Gaming and graphics"
+paths = ['%LOCALAPPDATA%\Steam\htmlcache']
+
+[[tool.task]]
+id = "discord"
+name = "Discord cache"
+description = "Cache, code cache and GPU cache"
+group = "Gaming and graphics"
+paths = ['%APPDATA%\discord\Cache', '%APPDATA%\discord\Code Cache', '%APPDATA%\discord\GPUCache']
+
+[[tool.task]]
+id = "recent"
+name = "Recent files and jump lists"
+description = "Recent items list and taskbar jump lists"
+group = "Privacy"
+paths = ['%APPDATA%\Microsoft\Windows\Recent']
+
+[[tool.task]]
+id = "activity10"
+name = "Activity history (Windows 10)"
+description = "Timeline and activity cache, only shown on Windows 10"
+group = "Privacy"
+max_build = 21999
+paths = ['%LOCALAPPDATA%\ConnectedDevicesPlatform']
+
+[[tool.task]]
+id = "widgets11"
+name = "Widgets cache (Windows 11)"
+description = "Widgets web experience cache, only shown on Windows 11"
+group = "Privacy"
+min_build = 22000
+paths = ['%LOCALAPPDATA%\Packages\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy\LocalCache']
+
+[[tool.task]]
+id = "eventlogs"
+name = "Windows event logs"
+description = "Clears every Windows event log. This cannot be undone."
+group = "Advanced"
+admin = true
+[[tool.task.command]]
+program = "powershell"
+args = ["-NoProfile", "-Command", "wevtutil el | ForEach-Object { wevtutil cl $_ }"]

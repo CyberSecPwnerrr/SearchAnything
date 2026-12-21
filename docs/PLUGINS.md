@@ -1,6 +1,6 @@
 # Writing SearchAnything plugins
 
-A plugin is a **folder with a `plugin.toml`** - no compiling, no Rust required.
+A plugin is a **folder with a `plugin.toml`**. No compiling and no Rust needed.
 
 ```
 plugins/
@@ -8,50 +8,40 @@ plugins/
     plugin.toml
 ```
 
-SearchAnything looks for a `plugins` folder in these places (all are loaded):
+SearchAnything loads plugins from all of these places:
 
-1. next to `SearchAnything.exe`
-2. the current working directory
-3. `%APPDATA%\SearchAnything\plugins` (Linux/macOS: `~/.config/SearchAnything/plugins`)
+1. a `plugins` folder next to `SearchAnything.exe`
+2. a `plugins` folder in the current working directory
+3. `%APPDATA%\SearchAnything\plugins`
 
-Open the **Plugins** page in the app and press **Reload plugins** after editing.
-Each plugin can be switched on/off there. A broken manifest shows an error on that page instead of crashing the app.
+Two plugins are created for you on first start: **Example** (a starter showing every feature) and **AnythingCleaner**.
+Open the **Plugins** page and press **Reload plugins** after editing. Each plugin has an on/off switch. A broken manifest shows an error on that page instead of crashing the app.
 
 ## Manifest
 
 ```toml
-name        = "My Plugin"      # shown in the Plugins page
+name        = "My Plugin"
 version     = "1.0"
 author      = "you"
 description = "What it does"
 ```
 
-A plugin can contain any mix of the four sections below.
+A plugin can contain any mix of the sections below.
 
-### `[[action]]` - right-click commands
-
-Adds an entry to the right-click menu of search results.
+## `[[action]]` - right-click commands
 
 ```toml
 [[action]]
 name       = "Open in VS Code"
-program    = "code"                 # program to run (no shell involved)
-args       = ["{path}"]             # arguments
-applies_to = "any"                  # "any" (default) | "file" | "folder"
-extensions = ["rs", "toml"]         # optional: only for these extensions
+program    = "code"
+args       = ["{path}"]
+applies_to = "any"
+extensions = ["rs", "toml"]
 ```
 
-Or open a URL instead of running a program:
+`applies_to` is `any` (default), `file` or `folder`. `extensions` is optional. Instead of `program` you can set `url` to open a web address.
 
-```toml
-[[action]]
-name = "Look up on GitHub"
-url  = "https://github.com/search?q={name}"
-```
-
-Placeholders (available in `program`, `args` and `url`):
-
-| Placeholder | Example value |
+| Placeholder | Example |
 |---|---|
 | `{path}` | `C:\Projects\app\main.rs` |
 | `{dir}`  | `C:\Projects\app` |
@@ -59,9 +49,7 @@ Placeholders (available in `program`, `args` and `url`):
 | `{stem}` | `main` |
 | `{ext}`  | `rs` |
 
-### `[[provider]]` - keyword search providers
-
-Type `keyword`, a space, then your query. The file search is replaced by an "open in browser" result.
+## `[[provider]]` - keyword search
 
 ```toml
 [[provider]]
@@ -70,11 +58,9 @@ keyword = "yt"
 url     = "https://www.youtube.com/results?search_query={query}"
 ```
 
-Now `yt lofi mix` + `Enter` opens the search. `{query}` is URL-encoded automatically.
+Typing `yt lofi mix` then `Enter` opens the search. `{query}` is URL-encoded for you.
 
-### `[[filter]]` - query presets
-
-Shown as chips at the bottom of the filter dropdown.
+## `[[filter]]` - query presets
 
 ```toml
 [[filter]]
@@ -82,21 +68,62 @@ name  = "Screenshots"
 query = "screenshot ext:png;jpg"
 ```
 
-### `[[theme]]` - colour themes
+Shown as chips at the bottom of the filter dropdown.
 
-Only `name`, `bg` and `accent` are required; missing colours are derived automatically.
+## `[[theme]]` - colour themes
 
 ```toml
 [[theme]]
-name     = "Hacker Terminal"
-dark     = true            # false for light themes
-bg       = "#000000"
-accent   = "#39ff14"
-text     = "#b6ffb0"
-# optional: panel, elevated, hover, border, accent2, sub
+name   = "Hacker Terminal"
+dark   = true
+bg     = "#000000"
+accent = "#39ff14"
+text   = "#b6ffb0"
 ```
 
-The theme appears in **Settings & themes** with the colour splash animation like the built-in ones.
+Only `name`, `bg` and `accent` are required. Optional: `panel`, `elevated`, `hover`, `border`, `accent2`, `sub`.
+You can also write themes as CSS files, see [THEMES.md](THEMES.md).
+
+## `[tool]` - a cleaner page in the sidebar
+
+A plugin with a `[tool]` section gets its own page with checkboxes, presets, a scan step and a clean step, including animations. **AnythingCleaner** is built this way.
+
+```toml
+[tool]
+name        = "AnythingCleaner"
+description = "Scan, then clean."
+
+[[tool.preset]]
+name  = "Safe"
+tasks = ["temp", "thumbs"]
+
+[[tool.task]]
+id          = "temp"
+name        = "Temporary files"
+description = "User and Windows temp folders"
+group       = "System"
+admin       = false
+min_build   = 0
+max_build   = 0
+paths       = ['%TEMP%', '%WINDIR%\Temp']
+
+[[tool.task]]
+id    = "dns"
+name  = "DNS cache"
+group = "System"
+[[tool.task.command]]
+program = "ipconfig"
+args    = ["/flushdns"]
+```
+
+| Field | Meaning |
+|---|---|
+| `paths` | Folders or files to empty. Environment variables like `%TEMP%` work. `*` wildcards work in any part of the path, e.g. `...\Profiles\*\cache2`. |
+| `command` | Programs to run after the paths are cleaned. |
+| `admin` | `true` tasks are skipped when the app is not running as administrator. |
+| `min_build` / `max_build` | Only show the task for Windows builds in this range. Windows 11 starts at build 22000. |
+
+Safety rules built into the cleaner: only the **contents** of the listed folders are removed, the folders themselves stay, symbolic links are never followed, and paths such as drive roots, the user profile, Documents, Desktop, Downloads, Pictures, Videos, Music, OneDrive, Program Files and System32 are always refused.
 
 ## Query syntax (for filter presets)
 
@@ -106,13 +133,8 @@ The theme appears in **Settings & themes** with the colour splash animation like
 | `"exact phrase"` | phrase with spaces |
 | `ext:png;jpg` | only these extensions |
 | `file:` / `folder:` | only files / only folders |
-| `src\main` | path match (any term containing `\` or `/`) |
+| `src\main` | path match |
 
 ## Sharing a plugin
 
-Zip the folder and share it. To install, unzip into the `plugins` folder and press **Reload plugins**.
-Plugins can start programs on your PC, so only install plugins you trust.
-
-## Roadmap
-
-A native API (Rust dynamic libraries / WASM) for plugins that need to hook into the search itself is planned.
+Zip the folder and share it. Plugins can start programs on your PC, so only install plugins you trust.

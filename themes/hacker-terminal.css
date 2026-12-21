@@ -1,0 +1,6 @@
+@theme "Hacker Terminal" {
+    mode: dark;
+    --background: #000000;
+    --accent: #39ff14;
+    --text: #b6ffb0;
+}

@@ -1,0 +1,12 @@
+@theme "Example Theme" {
+    mode: dark;
+    --background: #0b0f14;
+    --panel: #11171f;
+    --elevated: #19212c;
+    --hover: #223041;
+    --border: #2a3a4d;
+    --accent: #4cc9f0;
+    --accent-2: #f72585;
+    --text: #e6edf3;
+    --muted: #8b9bb0;
+}
