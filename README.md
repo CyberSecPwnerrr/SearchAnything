@@ -33,6 +33,8 @@ Real-time results across your drives, powerful filters, smart ranking, customiza
 ![Views](https://img.shields.io/badge/Views-150-orange?style=for-the-badge)
 ![Unique Visitors](https://img.shields.io/badge/Unique_Visitors-6-purple?style=for-the-badge)
 
+![GitHub Stars](https://img.shields.io/github/stars/CyberSecPwnerrr/SearchAnything?style=for-the-badge&logo=github&color=2979ff) ![GitHub Forks](https://img.shields.io/github/forks/CyberSecPwnerrr/SearchAnything?style=for-the-badge&logo=github&color=2979ff) ![Release Downloads](https://img.shields.io/github/downloads/CyberSecPwnerrr/SearchAnything/total?style=for-the-badge&logo=github&color=2979ff)
+
 
 ## Contents
 
@@ -290,6 +292,8 @@ The built site is in `website/dist`. The workflow in `.github/workflows/pages.ym
 ## Support the project
 
 SearchAnything is an independent open-source project built with Rust. If you find it useful and want to support its continued development, consider buying me a coffee on Ko-fi. Support is entirely optional, and every feature is free for everyone.
+
+If SearchAnything is useful to you, consider giving the repository a ⭐ on GitHub. Stars help other people discover the project and encourage continued development.
 
 ## License
 
