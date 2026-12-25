@@ -26,6 +26,14 @@ Real-time results across your drives, powerful filters, smart ranking, customiza
 </p>
 <p align="center"><sub>Animated illustration drawn from the application's own layout and Obsidian theme colours.</sub></p>
 
+## Current Stats
+
+![Downloads](https://img.shields.io/github/downloads/CyberSecPwnerrr/SearchAnything/total?style=for-the-badge&logo=github&color=blue)
+
+![GitHub Stars](https://img.shields.io/github/stars/CyberSecPwnerrr/SearchAnything?style=flat-square&label=Stars)
+
+![GitHub Repo Size](https://img.shields.io/github/repo-size/CyberSecPwnerrr/SearchAnything?style=flat-square&label=Repo%20Size)
+
 ## Contents
 
 - [Features](#features)
