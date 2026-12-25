@@ -28,7 +28,7 @@ Real-time results across your drives, powerful filters, smart ranking, customiza
 
 ## Current Stats
 
-![Downloads](https://img.shields.io/github/downloads/CyberSecPwnerrr/SearchAnything/total?style=for-the-badge&logo=github&color=blue)
+![GitHub Downloads](https://img.shields.io/github/downloads/CyberSecPwnerrr/SearchAnything/total?style=flat-square&label=Downloads)
 
 ![GitHub Stars](https://img.shields.io/github/stars/CyberSecPwnerrr/SearchAnything?style=flat-square&label=Stars)
 
