@@ -28,11 +28,11 @@ Real-time results across your drives, powerful filters, smart ranking, customiza
 
 ## Current Stats
 
-![GitHub Downloads](https://img.shields.io/github/downloads/CyberSecPwnerrr/SearchAnything/total?style=flat-square&label=Downloads)
+![Clones](https://img.shields.io/badge/Clones-171-blue?style=for-the-badge)
+![Unique Cloners](https://img.shields.io/badge/Unique_Cloners-84-green?style=for-the-badge)
+![Views](https://img.shields.io/badge/Views-150-orange?style=for-the-badge)
+![Unique Visitors](https://img.shields.io/badge/Unique_Visitors-6-purple?style=for-the-badge)
 
-![GitHub Stars](https://img.shields.io/github/stars/CyberSecPwnerrr/SearchAnything?style=flat-square&label=Stars)
-
-![GitHub Repo Size](https://img.shields.io/github/repo-size/CyberSecPwnerrr/SearchAnything?style=flat-square&label=Repo%20Size)
 
 ## Contents
 
